@@ -1,3 +1,4 @@
+<!doctype html>
 <html>
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +8,8 @@
   </head>
   <body>
     <main>
-      <p id="status">Loading...</p>
+      <p>☁️ TYSONCLOUD-status</p>
+      <p class="status">Loading...</p>
     </main>
   </body>
 </html>
@@ -27,30 +29,28 @@
   main {
     min-height: 100vh;
     display: flex;
+    flex-flow: column;
     justify-content: center;
     align-items: center;
+  }
+
+  p {
+    margin: 5px;
+    padding: 0;
   }
 </style>
 
 <script>
   async function checkStatus() {
     const statusP = document.getElementById("status");
-    const statusSpan = document.createElement("span");
     try {
-      const response = await fetch("https://tysoncloud-test.tysonjenkins.dev");
+      const response = await fetch("https://tysoncloud.tysonjenkins.dev");
 
-      console.log(response);
-
-      statusSpan.textContent = "UP";
-      statusSpan.style.color = "lightgreen";
+      statusP.textContent = "🟢 YG2G";
     } catch (e) {
       console.log(e);
-      statusSpan.textContent = "DOWN";
-      statusSpan.style.color = "red";
+      statusP.textContent = "🔴 PANIC";
     }
-
-    statusP.textContent = "TYSONCLOUD is ";
-    statusP.appendChild(statusSpan);
   }
   checkStatus();
 </script>
